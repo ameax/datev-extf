@@ -72,6 +72,9 @@ class DatevExtfWriterEntry
                     // Format: TTMMJJJJ
                     $value = $value->format('dmY');
                 }
+            } elseif (is_string($value)) {
+                // Escape quotation marks in string values
+                $value = preg_replace('/"(?!")/', '""', $value);
             }
             
             $values[] = is_numeric($value) && !is_float($value) ? $value : '"' . $value . '"';
