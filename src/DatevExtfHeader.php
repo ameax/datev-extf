@@ -290,7 +290,7 @@ class DatevExtfHeader
             // Format DateTime objects based on field type
             if ($value instanceof \DateTime) {
                 if ($key === 'created_at') {
-                    $value = $value->format('YmdHis0000'); // YYYYMMDDHHMMSSFFF
+                    $value = $value->format('YmdHis000'); // YYYYMMDDHHMMSSFFF
                 } else {
                     $value = $value->format('Ymd'); // YYYYMMDD
                 }
